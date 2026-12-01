@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2f4fe0">
-<title>Delíme</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232f4fe0'/%3E%3Cpath d='M32 13a19 19 0 1 0 19 19H32z' fill='%23fff'/%3E%3Cpath d='M36 9v19h19A19 19 0 0 0 36 9z' fill='%23ffc94d'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#14532d">
+<title>DE-LI-ME</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2314532d'/%3E%3Cg fill='%23fbbf24' stroke='%2314532d' stroke-width='1.5'%3E%3Cellipse cx='20' cy='49' rx='9' ry='3.5'/%3E%3Cellipse cx='20' cy='44' rx='9' ry='3.5'/%3E%3Cellipse cx='20' cy='39' rx='9' ry='3.5'/%3E%3Cellipse cx='44' cy='49' rx='9' ry='3.5'/%3E%3Cellipse cx='44' cy='44' rx='9' ry='3.5'/%3E%3Cellipse cx='44' cy='39' rx='9' ry='3.5'/%3E%3C/g%3E%3Ccircle cx='32' cy='18' r='7' fill='%23fde68a' stroke='%2314532d' stroke-width='1.5'/%3E%3Cpath d='M14 30q18-14 36 0' stroke='%2386efac' stroke-width='2.5' fill='none' stroke-dasharray='3 3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -19,13 +19,13 @@
 @font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(fonts/figtree-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* VOICE: priateľská, rýchla, jednoznačná – nástroj do vrecka na chatu či víkend
    IDEA: spoločná pokladnička – zoznam bločkov a na konci „kto komu koľko“
-   PICTURE: ikona = minca rozkrojená na diel; zostatky ako veľké +/− čísla
-   COLOUR and TYPE: kobaltová #2f4fe0, žltý akcent #ffc94d, zelená/červená len pre plus/mínus; Figtree
+   PICTURE: ikona = minca preskakuje medzi stĺpcami, ktoré sa vyrovnajú; zostatky ako veľké +/− čísla
+   COLOUR and TYPE: lesná zelená #14532d/#166534, zlaté mince #fbbf24, zelená/červená len pre plus/mínus; Figtree
    LAYOUT: jeden stĺpec do 560px, spodné tlačidlo, panel zdola na zadávanie */
 :root{color-scheme:light dark;
---bg:light-dark(#f4f5fb,#0f1222);--card:light-dark(#fff,#191d33);--ink:light-dark(#141830,#eef0fb);
---mut:light-dark(#646a86,#9aa0bf);--line:light-dark(#e3e6f2,#2a2f4d);--pri:#2f4fe0;--pri2:light-dark(#e8ecff,#232a57);
---acc:#ffc94d;--plus:light-dark(#0f8a4a,#3ad07f);--minus:light-dark(#d12f2f,#ff6b6b)}
+--bg:light-dark(#f4f6f1,#0e1611);--card:light-dark(#fff,#17221b);--ink:light-dark(#141830,#eef0fb);
+--mut:light-dark(#5f6b62,#9aaa9f);--line:light-dark(#e1e6dc,#2a3b2f);--pri:#166534;--prt:light-dark(#166534,#86efac);--pri2:light-dark(#e2f0e5,#1d3524);
+--acc:#fbbf24;--plus:light-dark(#0f8a4a,#3ad07f);--minus:light-dark(#d12f2f,#ff6b6b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -44,15 +44,15 @@ header h1{font-size:24px;line-height:1.1;margin:0;font-weight:800;flex:1;overflo
 .ev h3{margin:0;font-size:17px}
 .meta{color:var(--mut);font-size:14px}
 .amt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--pri2);color:var(--pri);white-space:nowrap}
-.tag.closed{background:light-dark(#eceef4,#262a40);color:var(--mut)}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--pri2);color:var(--prt);white-space:nowrap}
+.tag.closed{background:light-dark(#eceee9,#26302a);color:var(--mut)}
 h2{font-size:15px;font-weight:700;color:var(--mut);margin:22px 0 4px}
 .btn{min-height:48px;border:0;border-radius:14px;padding:0 18px;font-weight:700;cursor:pointer;background:var(--pri);color:#fff}
-.btn.ghost{background:var(--pri2);color:var(--pri)}
+.btn.ghost{background:var(--pri2);color:var(--prt)}
 .btn.danger{background:light-dark(#fde8e8,#3a1d24);color:var(--minus)}
 .btn.full{width:100%}
 .btn.sm{min-height:40px;padding:0 12px;font-size:14px}
-.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));box-shadow:0 8px 24px rgba(47,79,224,.35);font-size:17px}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));box-shadow:0 8px 24px rgba(22,101,52,.35);font-size:17px}
 .tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px;margin:6px 0 4px}
 .tabs.in2{background:var(--bg);border:1.5px solid var(--line)}
 .tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;font-weight:700;color:var(--mut);cursor:pointer}
@@ -60,7 +60,7 @@ h2{font-size:15px;font-weight:700;color:var(--mut);margin:22px 0 4px}
 .exp .t{font-weight:600}
 .small{font-size:13px;color:var(--mut);font-weight:500;text-align:right}
 .who{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.dot{font-size:12px;padding:1px 7px;border-radius:99px;background:var(--pri2);color:var(--pri);font-weight:600;white-space:nowrap}
+.dot{font-size:12px;padding:1px 7px;border-radius:99px;background:var(--pri2);color:var(--prt);font-weight:600;white-space:nowrap}
 .bal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .bal:last-child{border:0}
 .bal .n{font-weight:700;font-size:17px}
@@ -74,7 +74,7 @@ h2{font-size:15px;font-weight:700;color:var(--mut);margin:22px 0 4px}
 .tr .arrow{color:var(--mut)}
 .empty{text-align:center;color:var(--mut);padding:36px 12px}
 .empty svg{width:120px;height:120px;display:block;margin:0 auto 12px}
-.scrim{position:fixed;inset:0;background:rgba(10,12,30,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.scrim{position:fixed;inset:0;background:rgba(8,20,12,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .scrim.on{display:flex}
 .sheet{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
@@ -108,7 +108,7 @@ textarea.in{min-height:180px;padding:12px;font-size:13px;font-family:ui-monospac
 </style>
 </head>
 <body>
-<div class="app" id="app"><header><h1>Delíme</h1></header><p class="sub">Načítavam…</p></div>
+<div class="app" id="app"><header><h1>DE-LI-ME</h1></header><p class="sub">Načítavam…</p></div>
 <div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -160,7 +160,7 @@ const sgn = (c, cur) => (c > 0 ? '+' : '') + money(c, cur);
 const inp = c => Number.isFinite(c) ? (c / 100).toFixed(2).replace('.', ',') : '';
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const fmtD = t => new Date(t).toLocaleDateString('sk-SK', {day:'numeric', month:'numeric', year:'numeric'});
-const ICON = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2f4fe0"/><path d="M32 13a19 19 0 1 0 19 19H32z" fill="#fff"/><path d="M36 9v19h19A19 19 0 0 0 36 9z" fill="#ffc94d"/></svg>';
+const ICON = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#14532d"/><g fill="#fbbf24" stroke="#14532d" stroke-width="1.5"><ellipse cx="20" cy="49" rx="9" ry="3.5"/><ellipse cx="20" cy="44" rx="9" ry="3.5"/><ellipse cx="20" cy="39" rx="9" ry="3.5"/><ellipse cx="44" cy="49" rx="9" ry="3.5"/><ellipse cx="44" cy="44" rx="9" ry="3.5"/><ellipse cx="44" cy="39" rx="9" ry="3.5"/></g><circle cx="32" cy="18" r="7" fill="#fde68a" stroke="#14532d" stroke-width="1.5"/><path d="M14 30q18-14 36 0" stroke="#86efac" stroke-width="2.5" fill="none" stroke-dasharray="3 3" stroke-linecap="round"/></svg>';
 const I = {
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
@@ -199,9 +199,9 @@ function render(){
     return `<button class="card ev" data-open="${esc(e.id)}"><div class="row"><div class="grow"><h3>${esc(e.name)}</h3>
       <div class="meta">${e.people.length} ľudí · ${e.expenses.length} výdavkov · ${fmtD(e.created)}</div></div>
       <div style="text-align:right"><div class="amt">${money(tot, e.cur)}</div><span class="tag ${e.closed ? 'closed' : ''}">${e.closed ? 'Uzavretá' : 'Otvorená'}</span></div></div></button>`; };
-  app.innerHTML = `<header>${ICON}<h1>Delíme</h1><button class="ib" id="hm" aria-label="Záloha a nastavenia">${I.more}</button></header>
+  app.innerHTML = `<header>${ICON}<h1>DE-LI-ME</h1><button class="ib" id="hm" aria-label="Záloha a nastavenia">${I.more}</button></header>
     <p class="sub">Spoločné výdavky – kto koľko platil a kto komu dlží.</p>
-    ${!events.length ? `<div class="empty"><svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="40" fill="var(--pri2)"/><path d="M60 30a32 32 0 1 0 32 32H60z" fill="var(--pri)"/><path d="M66 22v32h32A32 32 0 0 0 66 22z" fill="#ffc94d"/></svg>
+    ${!events.length ? `<div class="empty"><svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="30" fill="var(--pri2)"/><g fill="#fbbf24" stroke="#14532d" stroke-width="1.5"><ellipse cx="20" cy="49" rx="9" ry="3.5"/><ellipse cx="20" cy="44" rx="9" ry="3.5"/><ellipse cx="20" cy="39" rx="9" ry="3.5"/><ellipse cx="44" cy="49" rx="9" ry="3.5"/><ellipse cx="44" cy="44" rx="9" ry="3.5"/><ellipse cx="44" cy="39" rx="9" ry="3.5"/></g><circle cx="32" cy="18" r="7" fill="#fde68a" stroke="#14532d" stroke-width="1.5"/><path d="M14 30q18-14 36 0" stroke="#86efac" stroke-width="2.5" fill="none" stroke-dasharray="3 3" stroke-linecap="round"/></svg>
       <b>Zatiaľ žiadna udalosť</b><br>Vytvor prvú – napr. „Víkend na chate“.</div>` : ''}
     ${open.length ? `<h2>Otvorené</h2>${open.map(card).join('')}` : ''}
     ${closed.length ? `<h2>História</h2>${closed.map(card).join('')}` : ''}
@@ -209,7 +209,7 @@ function render(){
     <button class="btn fab" id="newEv">+ Nová udalosť</button>`;
   app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => go({name:'event', id:b.dataset.open, tab:'exp'}));
   $('#newEv').onclick = () => eventSheet();
-  $('#hm').onclick = backupSheet;
+  $('#hm').onclick = homeMenu;
 }
 
 function payText(ev, x){
@@ -441,6 +441,21 @@ function copySummary(ev){
     'Vyrovnanie:', ...(settle(b).map(t => `${pname(ev, t.from)} → ${pname(ev, t.to)}: ${m(t.v)}`)), '', 'Výdavky:',
     ...ev.expenses.map(x => `• ${x.title} ${money(x.total, xcur(ev, x))} (${payText(ev, x).replace(/<[^>]+>/g, '')})`)].join('\n').replace(/[  ]/g, ' ');
   copyText(txt, 'Súhrn');
+}
+const APP_URL = 'https://github.com/GogoGogo1313/DE-LI-ME/releases/latest/download/DE-LI-ME.apk';
+const QR = '<svg viewBox="0 0 41 41" width="220" height="220" shape-rendering="crispEdges" role="img" aria-label="QR kód na stiahnutie"><rect width="41" height="41" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM35 2h1v1h-1zM36 2h1v1h-1zM37 2h1v1h-1zM38 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM17 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM30 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM35 5h1v1h-1zM36 5h1v1h-1zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM23 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM35 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM37 10h1v1h-1zM38 10h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM33 11h1v1h-1zM34 11h1v1h-1zM35 11h1v1h-1zM36 11h1v1h-1zM37 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM32 12h1v1h-1zM34 12h1v1h-1zM38 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM11 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM36 13h1v1h-1zM37 13h1v1h-1zM38 13h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM26 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM38 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM34 16h1v1h-1zM35 16h1v1h-1zM36 16h1v1h-1zM37 16h1v1h-1zM38 16h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM21 17h1v1h-1zM25 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM38 17h1v1h-1zM4 18h1v1h-1zM8 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM32 18h1v1h-1zM36 18h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM33 19h1v1h-1zM36 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM36 20h1v1h-1zM38 20h1v1h-1zM3 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM35 21h1v1h-1zM38 21h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM34 22h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM10 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM38 24h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM34 25h1v1h-1zM35 25h1v1h-1zM36 25h1v1h-1zM38 25h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM29 26h1v1h-1zM32 26h1v1h-1zM33 26h1v1h-1zM38 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM25 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM34 28h1v1h-1zM37 28h1v1h-1zM38 28h1v1h-1zM2 29h1v1h-1zM7 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM26 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM35 29h1v1h-1zM36 29h1v1h-1zM2 30h1v1h-1zM4 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM36 30h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM23 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM34 31h1v1h-1zM36 31h1v1h-1zM37 31h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM14 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM38 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM14 33h1v1h-1zM18 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM34 33h1v1h-1zM2 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM18 34h1v1h-1zM20 34h1v1h-1zM21 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM32 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM38 34h1v1h-1zM2 35h1v1h-1zM4 35h1v1h-1zM5 35h1v1h-1zM6 35h1v1h-1zM8 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM13 35h1v1h-1zM15 35h1v1h-1zM19 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM28 35h1v1h-1zM30 35h1v1h-1zM31 35h1v1h-1zM32 35h1v1h-1zM35 35h1v1h-1zM36 35h1v1h-1zM38 35h1v1h-1zM2 36h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM8 36h1v1h-1zM16 36h1v1h-1zM19 36h1v1h-1zM25 36h1v1h-1zM27 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM31 36h1v1h-1zM34 36h1v1h-1zM38 36h1v1h-1zM2 37h1v1h-1zM8 37h1v1h-1zM13 37h1v1h-1zM16 37h1v1h-1zM17 37h1v1h-1zM19 37h1v1h-1zM22 37h1v1h-1zM28 37h1v1h-1zM29 37h1v1h-1zM32 37h1v1h-1zM34 37h1v1h-1zM35 37h1v1h-1zM36 37h1v1h-1zM37 37h1v1h-1zM38 37h1v1h-1zM2 38h1v1h-1zM3 38h1v1h-1zM4 38h1v1h-1zM5 38h1v1h-1zM6 38h1v1h-1zM7 38h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM12 38h1v1h-1zM13 38h1v1h-1zM15 38h1v1h-1zM18 38h1v1h-1zM19 38h1v1h-1zM24 38h1v1h-1zM26 38h1v1h-1zM30 38h1v1h-1zM32 38h1v1h-1zM33 38h1v1h-1zM38 38h1v1h-1z" fill="#14532d"/></svg>';
+function homeMenu(){
+  open(`<h3>DE-LI-ME</h3><div style="display:grid;gap:10px"><button class="btn" id="shr">Poslať aplikáciu kamarátovi</button>
+    <button class="btn ghost" id="bkp">Záloha dát</button><button class="btn ghost" id="cn">Zavrieť</button></div>`);
+  $('#cn').onclick = close; $('#bkp').onclick = backupSheet; $('#shr').onclick = shareSheet;
+}
+function shareSheet(){
+  open(`<h3>Poslať aplikáciu</h3><p class="hint">Kamarát naskenuje QR kód fotoaparátom v Androide, stiahne si APK a nainštaluje ho. Kód vždy vedie na najnovšiu verziu.</p>
+    <div style="display:grid;place-items:center;margin:14px 0"><div style="background:#fff;padding:10px;border-radius:14px">${QR}</div></div>
+    <div style="display:grid;gap:10px"><button class="btn" id="cpl">Kopírovať odkaz</button><button class="btn ghost" id="cn">Zavrieť</button></div>
+    <p class="hint" style="overflow-wrap:anywhere">${esc(APP_URL)}</p>
+    <p class="hint">Pri inštalácii treba povoliť „Inštalovať neznáme aplikácie“ a pri Play Protect zvoliť „Aj tak nainštalovať“.</p>`);
+  $('#cn').onclick = close; $('#cpl').onclick = () => copyText(APP_URL, 'Odkaz');
 }
 function backupSheet(){
   open(`<h3>Záloha dát</h3><p class="hint">Záloha je text so všetkými udalosťami. Ulož si ho napr. do poznámok alebo e-mailu. Obnovením sa udalosti s rovnakým ID prepíšu, ostatné zostanú.</p>
