@@ -1,0 +1,6 @@
+{
+  "appId": "sk.delime.app",
+  "appName": "Delíme",
+  "webDir": "www",
+  "android": { "backgroundColor": "#f4f5fb" }
+}

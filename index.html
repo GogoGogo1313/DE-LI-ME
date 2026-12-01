@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f4fe0">
+<title>Delíme</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232f4fe0'/%3E%3Cpath d='M32 13a19 19 0 1 0 19 19H32z' fill='%23fff'/%3E%3Cpath d='M36 9v19h19A19 19 0 0 0 36 9z' fill='%23ffc94d'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(fonts/figtree-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(fonts/figtree-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(fonts/figtree-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(fonts/figtree-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* VOICE: priateľská, rýchla, jednoznačná – nástroj do vrecka na chatu či víkend
+   IDEA: spoločná pokladnička – zoznam bločkov a na konci „kto komu koľko“
+   PICTURE: ikona = minca rozkrojená na diel; zostatky ako veľké +/− čísla
+   COLOUR and TYPE: kobaltová #2f4fe0, žltý akcent #ffc94d, zelená/červená len pre plus/mínus; Figtree
+   LAYOUT: jeden stĺpec do 560px, spodné tlačidlo, panel zdola na zadávanie */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5fb,#0f1222);--card:light-dark(#fff,#191d33);--ink:light-dark(#141830,#eef0fb);
+--mut:light-dark(#646a86,#9aa0bf);--line:light-dark(#e3e6f2,#2a2f4d);--pri:#2f4fe0;--pri2:light-dark(#e8ecff,#232a57);
+--acc:#ffc94d;--plus:light-dark(#0f8a4a,#3ad07f);--minus:light-dark(#d12f2f,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding:env(safe-area-inset-top) 16px 110px}
+header{display:flex;align-items:center;gap:12px;padding:18px 0 10px}
+header h1{font-size:24px;line-height:1.1;margin:0;font-weight:800;flex:1;overflow-wrap:anywhere}
+.logo{width:40px;height:40px;flex:none}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 1px 0 var(--line)}
+.ib svg{width:22px;height:22px}
+.sub{color:var(--mut);font-size:14px;margin:-6px 0 14px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 0 var(--line)}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1}
+.ev,.exp{cursor:pointer;width:100%;text-align:left;border:0}
+.ev h3{margin:0;font-size:17px}
+.meta{color:var(--mut);font-size:14px}
+.amt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--pri2);color:var(--pri);white-space:nowrap}
+.tag.closed{background:light-dark(#eceef4,#262a40);color:var(--mut)}
+h2{font-size:15px;font-weight:700;color:var(--mut);margin:22px 0 4px}
+.btn{min-height:48px;border:0;border-radius:14px;padding:0 18px;font-weight:700;cursor:pointer;background:var(--pri);color:#fff}
+.btn.ghost{background:var(--pri2);color:var(--pri)}
+.btn.danger{background:light-dark(#fde8e8,#3a1d24);color:var(--minus)}
+.btn.full{width:100%}
+.btn.sm{min-height:40px;padding:0 12px;font-size:14px}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));box-shadow:0 8px 24px rgba(47,79,224,.35);font-size:17px}
+.tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px;margin:6px 0 4px}
+.tabs.in2{background:var(--bg);border:1.5px solid var(--line)}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;font-weight:700;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--pri);color:#fff}
+.exp .t{font-weight:600}
+.small{font-size:13px;color:var(--mut);font-weight:500;text-align:right}
+.who{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.dot{font-size:12px;padding:1px 7px;border-radius:99px;background:var(--pri2);color:var(--pri);font-weight:600;white-space:nowrap}
+.bal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.bal:last-child{border:0}
+.bal .n{font-weight:700;font-size:17px}
+.bal .v{font-size:22px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bal .d{grid-column:1/-1;color:var(--mut);font-size:13px}
+.bar{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:9px}
+.plus{color:var(--plus)}.minus{color:var(--minus)}.zero{color:var(--mut)}
+.tr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tr:last-child{border:0}
+.tr .arrow{color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:36px 12px}
+.empty svg{width:120px;height:120px;display:block;margin:0 auto 12px}
+.scrim{position:fixed;inset:0;background:rgba(10,12,30,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.scrim.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet h3{margin:0 0 12px;font-size:20px}
+label.f,.f{display:block;font-size:14px;font-weight:600;color:var(--mut);margin:14px 0 6px}
+.in{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);font-size:16px}
+select.in{padding:0 10px}
+.in:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.in.money{font-size:26px;font-weight:800;text-align:right}
+.in.num{text-align:right;font-weight:700;width:120px;flex:none}
+.cur{width:96px;flex:none;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip .x{opacity:.7;font-weight:800}
+.lines{display:grid;gap:8px;margin-top:10px}
+.line{display:flex;align-items:center;gap:10px}
+.line .nm{flex:1;font-weight:600;overflow-wrap:anywhere}
+.step{display:flex;align-items:center;gap:6px;flex:none}
+.step button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:22px;font-weight:700;cursor:pointer}
+.step b{min-width:28px;text-align:center;font-size:18px}
+.rem{font-size:14px;font-weight:700;margin-top:6px}
+.btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btns .btn{flex:1}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.err{color:var(--minus);font-size:14px;margin-top:8px;min-height:1em;font-weight:600}
+.toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:40;display:none}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:18px}
+textarea.in{min-height:180px;padding:12px;font-size:13px;font-family:ui-monospace,monospace}
+</style>
+</head>
+<body>
+<div class="app" id="app"><header><h1>Delíme</h1></header><p class="sub">Načítavam…</p></div>
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+// ---------- CALC-START (čisté výpočty, testované) ----------
+const toC = s => { const t = String(s ?? '').replace(/[\s ]/g,'').replace(',', '.'); if (!t) return NaN; const v = Math.round(parseFloat(t) * 100); return Number.isFinite(v) ? v : NaN; };
+const toNum = s => { const v = parseFloat(String(s ?? '').replace(/[\s ]/g,'').replace(',', '.')); return Number.isFinite(v) ? v : NaN; };
+function alloc(total, w){ // w = [[id, váha]] v poradí; najväčší zvyšok, súčet = total
+  const out = {}, sum = w.reduce((s, [, v]) => s + v, 0); if (!w.length || !(sum > 0)) return out;
+  let used = 0; const rem = [];
+  w.forEach(([id, v], i) => { const ex = total * v / sum, f = Math.floor(ex + 1e-9); out[id] = f; used += f; rem.push([id, ex - f, i]); });
+  rem.sort((a, b) => (b[1] - a[1]) || (a[2] - b[2]));
+  for (let k = 0; k < total - used; k++) out[rem[k % rem.length][0]]++;
+  return out;
+}
+function parts(x, order){ // výdavok -> zaplatené / spotrebované v základnej mene (centy)
+  const B = Math.round(x.total / (x.rate || 1)), s = x.split || {};
+  const pw = order.filter(id => (x.payers[id] || 0) > 0).map(id => [id, x.payers[id]]);
+  const ow = s.mode === 'equal' ? order.filter(id => (s.ids || []).includes(id)).map(id => [id, 1])
+    : order.filter(id => ((s.parts || {})[id] || 0) > 0).map(id => [id, s.parts[id]]);
+  return {B, paid: alloc(B, pw), owe: alloc(B, ow)};
+}
+function balances(ev){
+  const b = {}, order = ev.people.map(p => p.id); order.forEach(id => b[id] = {paid:0, owe:0});
+  ev.expenses.forEach(x => { const r = parts(x, order); for (const id in r.paid) b[id].paid += r.paid[id]; for (const id in r.owe) b[id].owe += r.owe[id]; });
+  for (const id in b) b[id].net = b[id].paid - b[id].owe; return b;
+}
+function settle(b){ // najväčší dlžník platí najväčšiemu veriteľovi
+  const cr = [], db = [];
+  for (const id in b){ if (b[id].net > 0) cr.push({id, v:b[id].net}); else if (b[id].net < 0) db.push({id, v:-b[id].net}); }
+  cr.sort((a,c) => c.v - a.v); db.sort((a,c) => c.v - a.v);
+  const t = []; let i = 0, j = 0;
+  while (i < db.length && j < cr.length){ const v = Math.min(db[i].v, cr[j].v); t.push({from:db[i].id, to:cr[j].id, v}); db[i].v -= v; cr[j].v -= v; if (!db[i].v) i++; if (!cr[j].v) j++; }
+  return t;
+}
+function normEv(ev){ // migrácia starších dát (v1: amount/payer/for)
+  ev.cur = ev.cur || 'EUR'; ev.rates = ev.rates || {};
+  ev.expenses = (ev.expenses || []).map(x => x.payers ? x : {id:x.id, title:x.title, at:x.at, cur:ev.cur, rate:1, total:x.amount, payers:{[x.payer]:x.amount}, split:{mode:'equal', ids:x.for}});
+  return ev;
+}
+// ---------- CALC-END ----------
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CURS = ['EUR','CZK','HUF','PLN','USD','GBP','CHF','HRK','RON','BGN','RSD','TRY','SEK','NOK','DKK','JPY'];
+const fmts = {};
+const money = (c, cur) => { cur = cur || 'EUR'; let f = fmts[cur]; if (!f){ try { f = new Intl.NumberFormat('sk-SK', {style:'currency', currency:cur, minimumFractionDigits:2, maximumFractionDigits:2}); } catch(e){ f = {format: v => v.toFixed(2) + ' ' + cur}; } fmts[cur] = f; } return f.format(c / 100).replace('-', '−'); };
+const sgn = (c, cur) => (c > 0 ? '+' : '') + money(c, cur);
+const inp = c => Number.isFinite(c) ? (c / 100).toFixed(2).replace('.', ',') : '';
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const fmtD = t => new Date(t).toLocaleDateString('sk-SK', {day:'numeric', month:'numeric', year:'numeric'});
+const ICON = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2f4fe0"/><path d="M32 13a19 19 0 1 0 19 19H32z" fill="#fff"/><path d="M36 9v19h19A19 19 0 0 0 36 9z" fill="#ffc94d"/></svg>';
+const I = {
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
+};
+
+// ---------- úložisko ----------
+let events = [], db = null, me = null, store = 'local';
+const LS = 'delime.v1';
+function lsLoad(){ try { return JSON.parse(localStorage.getItem(LS) || '[]').map(normEv); } catch(e){ return []; } }
+function lsSave(){ try { localStorage.setItem(LS, JSON.stringify(events)); } catch(e){} }
+const writing = {};
+function persist(ev){
+  lsSave(); if (!db || !me) return;
+  const body = JSON.parse(JSON.stringify(ev)), ref = () => db.collection('data/users/' + me).doc(ev.id);
+  const run = async () => { try { await ref().set(body); } catch(e){
+    if (e && e.code === 'unavailable'){ await new Promise(r => setTimeout(r, 800 + Math.random() * 800)); try { await ref().set(body); return; } catch(e2){} }
+    toast('Neuložené na server – zostáva v zariadení'); } };
+  writing[ev.id] = (writing[ev.id] || Promise.resolve()).then(run);
+}
+async function remove(ev){ events = events.filter(e => e.id !== ev.id); lsSave(); if (db && me) try { await db.collection('data/users/' + me).doc(ev.id).delete(); } catch(e){} }
+
+// ---------- navigácia ----------
+let view = {name:'home'};
+function go(v){ view = v; try { history.replaceState(null, '', v.name === 'event' ? '#u-' + v.id : location.pathname + location.search); } catch(e){} render(); window.scrollTo(0, 0); }
+const cur = () => events.find(e => e.id === view.id);
+const pname = (ev, id) => (ev.people.find(p => p.id === id) || {name:'?'}).name;
+const xcur = (ev, x) => x.cur || ev.cur;
+
+function render(){
+  const app = $('#app');
+  if (view.name === 'event' && cur()) return renderEvent(app, cur());
+  view = {name:'home'};
+  const open = events.filter(e => !e.closed).sort((a,b) => b.created - a.created);
+  const closed = events.filter(e => e.closed).sort((a,b) => (b.closedAt || 0) - (a.closedAt || 0));
+  const card = e => { const tot = e.expenses.reduce((s,x) => s + Math.round(x.total / (x.rate || 1)), 0);
+    return `<button class="card ev" data-open="${esc(e.id)}"><div class="row"><div class="grow"><h3>${esc(e.name)}</h3>
+      <div class="meta">${e.people.length} ľudí · ${e.expenses.length} výdavkov · ${fmtD(e.created)}</div></div>
+      <div style="text-align:right"><div class="amt">${money(tot, e.cur)}</div><span class="tag ${e.closed ? 'closed' : ''}">${e.closed ? 'Uzavretá' : 'Otvorená'}</span></div></div></button>`; };
+  app.innerHTML = `<header>${ICON}<h1>Delíme</h1><button class="ib" id="hm" aria-label="Záloha a nastavenia">${I.more}</button></header>
+    <p class="sub">Spoločné výdavky – kto koľko platil a kto komu dlží.</p>
+    ${!events.length ? `<div class="empty"><svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="40" fill="var(--pri2)"/><path d="M60 30a32 32 0 1 0 32 32H60z" fill="var(--pri)"/><path d="M66 22v32h32A32 32 0 0 0 66 22z" fill="#ffc94d"/></svg>
+      <b>Zatiaľ žiadna udalosť</b><br>Vytvor prvú – napr. „Víkend na chate“.</div>` : ''}
+    ${open.length ? `<h2>Otvorené</h2>${open.map(card).join('')}` : ''}
+    ${closed.length ? `<h2>História</h2>${closed.map(card).join('')}` : ''}
+    <p class="note">${store === 'db' ? 'Dáta sú uložené vo tvojom účte – vidíš ich na každom zariadení.' : 'Dáta sú uložené v tomto zariadení. Občas si sprav zálohu (⋯ vpravo hore).'}</p>
+    <button class="btn fab" id="newEv">+ Nová udalosť</button>`;
+  app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => go({name:'event', id:b.dataset.open, tab:'exp'}));
+  $('#newEv').onclick = () => eventSheet();
+  $('#hm').onclick = backupSheet;
+}
+
+function payText(ev, x){
+  const ids = ev.people.map(p => p.id).filter(id => (x.payers[id] || 0) > 0);
+  if (ids.length === 1) return `platil <b>${esc(pname(ev, ids[0]))}</b>`;
+  return 'platili ' + ids.map(id => `<b>${esc(pname(ev, id))}</b> ${money(x.payers[id], xcur(ev, x))}`).join(', ');
+}
+function splitText(ev, x){
+  const s = x.split, n = ev.people.length, c = xcur(ev, x);
+  if (s.mode === 'equal') return s.ids.length === n ? {t:'všetci rovnako', d:''} : {t:`rovnako ${s.ids.length} z ${n}`, d:ev.people.filter(p => s.ids.includes(p.id)).map(p => `<span class="dot">${esc(p.name)}</span>`).join('')};
+  const ids = ev.people.filter(p => (s.parts[p.id] || 0) > 0);
+  if (s.mode === 'shares') return {t:'podľa podielov', d:ids.map(p => `<span class="dot">${esc(p.name)} ×${s.parts[p.id]}</span>`).join('')};
+  return {t:'presné sumy', d:ids.map(p => `<span class="dot">${esc(p.name)} ${money(s.parts[p.id], c)}</span>`).join('')};
+}
+
+function renderEvent(app, ev){
+  const tab = view.tab || 'exp', b = balances(ev), tot = ev.expenses.reduce((s,x) => s + Math.round(x.total / (x.rate || 1)), 0);
+  const exps = [...ev.expenses].sort((a,c) => c.at - a.at);
+  let body = '';
+  if (tab === 'exp'){
+    body = !exps.length ? `<div class="empty"><b>Žiadne výdavky</b><br>Pridaj prvý tlačidlom dole.</div>` :
+      exps.map(x => { const st = splitText(ev, x), c = xcur(ev, x);
+        return `<button class="card exp" data-x="${esc(x.id)}" ${ev.closed ? 'disabled' : ''}><div class="row"><div class="grow">
+        <div class="t">${esc(x.title)}</div><div class="meta">${payText(ev, x)} · ${fmtD(x.at)} · ${st.t}</div>
+        ${st.d ? `<div class="who">${st.d}</div>` : ''}</div>
+        <div><div class="amt">${money(x.total, c)}</div>${c !== ev.cur ? `<div class="small">≈ ${money(Math.round(x.total / x.rate), ev.cur)}</div>` : ''}</div></div></button>`; }).join('');
+  } else {
+    const max = Math.max(1, ...Object.values(b).map(v => Math.abs(v.net))), tr = settle(b);
+    body = `<div class="card">${ev.people.map(p => { const v = b[p.id], cls = v.net > 0 ? 'plus' : v.net < 0 ? 'minus' : 'zero', w = Math.abs(v.net) / max * 50;
+        return `<div class="bal"><div class="n">${esc(p.name)}</div><div class="v ${cls}">${sgn(v.net, ev.cur)}</div>
+        <div class="bar"><i style="background:var(--${v.net >= 0 ? 'plus' : 'minus'});${v.net >= 0 ? 'left:50%' : 'right:50%'};width:${w}%"></i></div>
+        <div class="d">zaplatil ${money(v.paid, ev.cur)} · spotreboval ${money(v.owe, ev.cur)}</div></div>`; }).join('')}</div>
+      <h2>Vyrovnanie – kto komu pošle</h2>
+      <div class="card">${tr.length ? tr.map(t => `<div class="tr"><b>${esc(pname(ev, t.from))}</b><span class="arrow">→</span><b class="grow">${esc(pname(ev, t.to))}</b><span class="amt">${money(t.v, ev.cur)}</span></div>`).join('') : '<div class="meta">Všetci sú vyrovnaní.</div>'}</div>
+      ${ev.expenses.some(x => xcur(ev, x) !== ev.cur) ? `<p class="hint">Výdavky v iných menách sú prepočítané zadaným kurzom na ${esc(ev.cur)}.</p>` : ''}
+      <button class="btn ghost full" id="copy" style="margin-top:8px">Kopírovať súhrn (napr. do WhatsAppu)</button>`;
+  }
+  app.innerHTML = `<header><button class="ib" id="back" aria-label="Späť">${I.back}</button><h1>${esc(ev.name)}</h1><button class="ib" id="menu" aria-label="Možnosti">${I.more}</button></header>
+    <p class="sub">${ev.people.map(p => esc(p.name)).join(', ')} · spolu <b class="amt">${money(tot, ev.cur)}</b>${ev.closed ? ' · <span class="tag closed">Uzavretá</span>' : ''}</p>
+    <div class="tabs" role="tablist"><button role="tab" data-t="exp" aria-selected="${tab === 'exp'}">Výdavky (${ev.expenses.length})</button><button role="tab" data-t="sum" aria-selected="${tab === 'sum'}">Súhrn</button></div>
+    ${body}
+    ${ev.closed ? '' : '<button class="btn fab" id="addX">+ Výdavok</button>'}`;
+  $('#back').onclick = () => go({name:'home'});
+  $('#menu').onclick = () => menuSheet(ev);
+  app.querySelectorAll('[data-t]').forEach(t => t.onclick = () => { view.tab = t.dataset.t; render(); });
+  app.querySelectorAll('[data-x]').forEach(t => t.onclick = () => expSheet(ev, ev.expenses.find(x => x.id === t.dataset.x)));
+  if ($('#addX')) $('#addX').onclick = () => expSheet(ev);
+  if ($('#copy')) $('#copy').onclick = () => copySummary(ev);
+}
+
+// ---------- panely ----------
+function open(html){ $('#sheet').innerHTML = html; $('#scrim').classList.add('on'); $('#sheet').scrollTop = 0; }
+function close(){ $('#scrim').classList.remove('on'); }
+$('#scrim').addEventListener('click', e => { if (e.target.id === 'scrim') close(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+function toast(t){ const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = 'none', 2400); }
+const curOpts = sel => [...new Set([sel, ...CURS])].map(c => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join('');
+
+function eventSheet(ev){
+  const isNew = !ev; let people = ev ? ev.people.map(p => ({...p})) : [];
+  const used = id => ev && ev.expenses.some(x => (x.payers[id] || 0) > 0 || (x.split.mode === 'equal' ? x.split.ids.includes(id) : (x.split.parts[id] || 0) > 0));
+  let name = ev ? ev.name : '', base = ev ? ev.cur : 'EUR';
+  const draw = () => {
+    open(`<h3>${isNew ? 'Nová udalosť' : 'Upraviť udalosť'}</h3>
+      <label class="f" for="en">Názov</label><input class="in" id="en" maxlength="60" placeholder="napr. Víkend na chate" value="${esc(name)}">
+      <label class="f" for="pn">Účastníci (${people.length})</label>
+      <div class="row"><input class="in grow" id="pn" maxlength="30" placeholder="Meno, potom Pridať" enterkeyhint="done"><button class="btn" id="padd">Pridať</button></div>
+      <div class="chips" style="margin-top:10px">${people.map(p => `<button class="chip" data-rm="${esc(p.id)}">${esc(p.name)} ${used(p.id) ? '' : '<span class="x">×</span>'}</button>`).join('')}</div>
+      <div class="hint">Viac mien naraz oddeľ čiarkou – „Jožo, Fero, Dušan“.</div>
+      <label class="f" for="bc">Hlavná mena (v nej je súhrn)</label>
+      <select class="in" id="bc" ${ev && ev.expenses.length ? 'disabled' : ''}>${curOpts(base)}</select>
+      ${ev && ev.expenses.length ? '<div class="hint">Hlavnú menu nemožno meniť, keď už sú zadané výdavky.</div>' : ''}
+      <div class="err" id="err"></div>
+      <div class="btns"><button class="btn ghost" id="cn">Zrušiť</button><button class="btn" id="ok">${isNew ? 'Vytvoriť' : 'Uložiť'}</button></div>`);
+    const keep = () => { name = $('#en').value; base = $('#bc').value; };
+    const add = () => { keep(); $('#pn').value.split(',').map(s => s.trim()).filter(Boolean).forEach(n => {
+        if (!people.some(p => p.name.toLowerCase() === n.toLowerCase())) people.push({id:uid(), name:n}); }); draw(); $('#pn').focus(); };
+    $('#padd').onclick = add; $('#pn').onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); add(); } };
+    $('#sheet').querySelectorAll('[data-rm]').forEach(c => c.onclick = () => { if (used(c.dataset.rm)) return toast('Má výdavky – najprv ich uprav'); keep(); people = people.filter(p => p.id !== c.dataset.rm); draw(); });
+    $('#cn').onclick = close;
+    $('#ok').onclick = () => {
+      if ($('#pn').value.trim()) add();
+      keep(); name = name.trim();
+      if (!name) return $('#err').textContent = 'Zadaj názov udalosti.';
+      if (people.length < 2) return $('#err').textContent = 'Pridaj aspoň 2 účastníkov.';
+      if (isNew){ const n = {id:uid(), name, people, expenses:[], created:Date.now(), closed:false, cur:base, rates:{}}; events.push(n); persist(n); close(); go({name:'event', id:n.id, tab:'exp'}); }
+      else { ev.name = name; ev.people = people; if (!ev.expenses.length) ev.cur = base; persist(ev); close(); render(); }
+    };
+    if (isNew && !people.length && !name) setTimeout(() => $('#en').focus(), 50);
+  };
+  draw();
+}
+
+function expSheet(ev, x){
+  const isNew = !x, ids = ev.people.map(p => p.id);
+  const last = expSheet.last && ids.includes(expSheet.last) ? expSheet.last : ids[0];
+  const st = {
+    cur: x ? xcur(ev, x) : (expSheet.lastCur && expSheet.lastEv === ev.id ? expSheet.lastCur : ev.cur),
+    pay: x ? ids.filter(id => (x.payers[id] || 0) > 0) : [last],
+    payAmt: {}, mode: x ? x.split.mode : 'equal',
+    eq: x && x.split.mode === 'equal' ? [...x.split.ids] : [...ids],
+    sh: {}, ex: {}
+  };
+  ids.forEach(id => { st.sh[id] = x && x.split.mode === 'shares' ? (x.split.parts[id] || 0) : 1; st.ex[id] = x && x.split.mode === 'exact' && x.split.parts[id] ? inp(x.split.parts[id]) : ''; st.payAmt[id] = x && x.payers[id] ? inp(x.payers[id]) : ''; });
+  const rateOf = c => c === ev.cur ? 1 : (x && x.cur === c ? x.rate : ev.rates[c]);
+  open(`<h3>${isNew ? 'Nový výdavok' : 'Upraviť výdavok'}</h3>
+    <label class="f" for="xt">Za čo</label><input class="in" id="xt" maxlength="60" placeholder="napr. Večera, Cigarety, Benzín" value="${esc(x ? x.title : '')}">
+    <label class="f" for="xa">Suma</label>
+    <div class="row"><input class="in money grow" id="xa" inputmode="decimal" placeholder="0,00" value="${x ? inp(x.total) : ''}"><select class="in cur" id="xc" aria-label="Mena">${curOpts(st.cur)}</select></div>
+    <div id="rateRow" class="row" style="margin-top:8px"><span class="meta grow">Kurz: 1 ${esc(ev.cur)} =</span><input class="in num" id="xr" inputmode="decimal" placeholder="napr. 25,20"><b id="rc"></b></div>
+    <div class="f">Platil (môže aj viac ľudí)</div><div class="chips" id="pay">${ev.people.map(p => `<button class="chip" data-p="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>
+    <div id="payBox"></div>
+    <div class="f">Ako sa delí</div>
+    <div class="tabs in2" id="sm"><button data-m="equal">Rovnako</button><button data-m="shares">Podiely</button><button data-m="exact">Sumy</button></div>
+    <div id="splitBox"></div>
+    <div class="hint" id="per"></div><div class="err" id="err"></div>
+    <div class="btns">${isNew ? '' : '<button class="btn danger" id="del">Zmazať</button>'}<button class="btn ghost" id="cn">Zrušiť</button><button class="btn" id="ok">Uložiť</button></div>`);
+  const total = () => toC($('#xa').value);
+  const rate = () => st.cur === ev.cur ? 1 : toNum($('#xr').value);
+  const money2 = c => money(c, st.cur);
+
+  function drawRate(){ const f = st.cur !== ev.cur; $('#rateRow').style.display = f ? 'flex' : 'none'; $('#rc').textContent = st.cur;
+    if (f){ const r = rateOf(st.cur); $('#xr').value = r ? String(r).replace('.', ',') : ''; } }
+  function drawPay(){
+    $('#pay').querySelectorAll('[data-p]').forEach(c => c.setAttribute('aria-pressed', st.pay.includes(c.dataset.p)));
+    const box = $('#payBox');
+    if (st.pay.length < 2){ box.innerHTML = ''; return; }
+    box.innerHTML = `<div class="lines">${ev.people.filter(p => st.pay.includes(p.id)).map(p => `<div class="line"><span class="nm">${esc(p.name)}</span><input class="in num" data-pa="${esc(p.id)}" inputmode="decimal" placeholder="0,00" value="${esc(st.payAmt[p.id])}"></div>`).join('')}</div>
+      <div class="row" style="margin-top:6px"><span class="rem grow" id="payRem"></span><button class="btn ghost sm" id="payEq">Rozdeliť rovnako</button></div>`;
+    box.querySelectorAll('[data-pa]').forEach(i => i.oninput = () => { st.payAmt[i.dataset.pa] = i.value;
+      if (st.pay.length === 2 && total() > 0){ const o = st.pay.find(id => id !== i.dataset.pa), v = toC(i.value); if (v >= 0 && v <= total()){ st.payAmt[o] = inp(total() - v); box.querySelector(`[data-pa="${o}"]`).value = st.payAmt[o]; } }
+      upd(); });
+    $('#payEq').onclick = () => { const t = total(); if (!(t > 0)) return toast('Najprv zadaj sumu'); const a = alloc(t, st.pay.map(id => [id, 1])); st.pay.forEach(id => st.payAmt[id] = inp(a[id])); drawPay(); upd(); };
+  }
+  function drawSplit(){
+    $('#sm').querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-selected', b.dataset.m === st.mode));
+    const box = $('#splitBox');
+    if (st.mode === 'equal'){
+      box.innerHTML = `<div class="chips" style="margin-top:10px">${ev.people.map(p => `<button class="chip" data-f="${esc(p.id)}" aria-pressed="${st.eq.includes(p.id)}">${esc(p.name)}</button>`).join('')}</div>
+        <div class="row" style="margin-top:8px;gap:8px"><button class="chip" id="all">Všetci</button><button class="chip" id="none">Nikto</button></div>`;
+      box.querySelectorAll('[data-f]').forEach(c => c.onclick = () => { const id = c.dataset.f; st.eq = st.eq.includes(id) ? st.eq.filter(s => s !== id) : [...st.eq, id]; c.setAttribute('aria-pressed', st.eq.includes(id)); upd(); });
+      $('#all').onclick = () => { st.eq = [...ids]; drawSplit(); upd(); };
+      $('#none').onclick = () => { st.eq = []; drawSplit(); upd(); };
+    } else if (st.mode === 'shares'){
+      box.innerHTML = `<div class="hint">Koľko dielov kto spotreboval (napr. 2 porcie = 2, nebol = 0).</div><div class="lines">${ev.people.map(p => `<div class="line"><span class="nm">${esc(p.name)}</span><span class="step"><button data-d="-1" data-s="${esc(p.id)}" aria-label="Menej">−</button><b id="sh-${esc(p.id)}">${st.sh[p.id]}</b><button data-d="1" data-s="${esc(p.id)}" aria-label="Viac">+</button></span></div>`).join('')}</div>`;
+      box.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const id = b.dataset.s; st.sh[id] = Math.max(0, Math.min(99, st.sh[id] + +b.dataset.d)); $('#sh-' + CSS.escape(id)).textContent = st.sh[id]; upd(); });
+    } else {
+      box.innerHTML = `<div class="hint">Zadaj, koľko kto spotreboval. Prázdne = 0.</div><div class="lines">${ev.people.map(p => `<div class="line"><span class="nm">${esc(p.name)}</span><input class="in num" data-e="${esc(p.id)}" inputmode="decimal" placeholder="0,00" value="${esc(st.ex[p.id])}"></div>`).join('')}</div>
+        <div class="row" style="margin-top:6px"><span class="rem grow" id="exRem"></span><button class="btn ghost sm" id="exRest">Zvyšok rovnako prázdnym</button></div>`;
+      box.querySelectorAll('[data-e]').forEach(i => i.oninput = () => { st.ex[i.dataset.e] = i.value; upd(); });
+      $('#exRest').onclick = () => { const t = total(); if (!(t > 0)) return toast('Najprv zadaj sumu');
+        const empty = ids.filter(id => !(toC(st.ex[id]) > 0)), left = t - ids.reduce((s, id) => s + (toC(st.ex[id]) > 0 ? toC(st.ex[id]) : 0), 0);
+        if (!empty.length || left <= 0) return toast('Nie je čo rozdeliť'); const a = alloc(left, empty.map(id => [id, 1])); empty.forEach(id => st.ex[id] = inp(a[id])); drawSplit(); upd(); };
+    }
+  }
+  function draft(){ // zostaví výdavok z formulára alebo vráti chybu
+    const t = total(), r = rate();
+    if (!(t > 0)) return {e:'Zadaj sumu väčšiu ako 0.'};
+    if (t > 1e9) return {e:'Suma je príliš veľká.'};
+    if (!(r > 0)) return {e:`Zadaj kurz: koľko ${st.cur} je 1 ${ev.cur}.`};
+    if (!st.pay.length) return {e:'Vyber, kto platil.'};
+    const payers = {};
+    if (st.pay.length === 1) payers[st.pay[0]] = t;
+    else { let s = 0; for (const id of st.pay){ const v = toC(st.payAmt[id]); if (!(v >= 0)) return {e:`Zadaj sumu, ktorú platil ${pname(ev, id)}.`}; if (v > 0) payers[id] = v; s += v; }
+      if (s !== t) return {e:`Platby spolu ${money2(s)} – musí to byť ${money2(t)} (${s < t ? 'chýba' : 'je navyše'} ${money2(Math.abs(t - s))}).`}; }
+    let split;
+    if (st.mode === 'equal'){ const e = ids.filter(id => st.eq.includes(id)); if (!e.length) return {e:'Vyber aspoň jedného, medzi koho sa delí.'}; split = {mode:'equal', ids:e}; }
+    else if (st.mode === 'shares'){ const p = {}; ids.forEach(id => { if (st.sh[id] > 0) p[id] = st.sh[id]; }); if (!Object.keys(p).length) return {e:'Aspoň jeden musí mať podiel.'}; split = {mode:'shares', parts:p}; }
+    else { const p = {}; let s = 0; for (const id of ids){ const raw = String(st.ex[id] || '').trim(); if (!raw) continue; const v = toC(raw); if (!(v >= 0)) return {e:`Neplatná suma pri ${pname(ev, id)}.`}; if (v > 0){ p[id] = v; s += v; } }
+      if (!Object.keys(p).length) return {e:'Zadaj sumy, koľko kto spotreboval.'};
+      if (s !== t) return {e:`Sumy spolu ${money2(s)} – musí to byť ${money2(t)} (${s < t ? 'chýba' : 'je navyše'} ${money2(Math.abs(t - s))}).`}; split = {mode:'exact', parts:p}; }
+    return {x:{total:t, cur:st.cur, rate:r, payers, split}};
+  }
+  function upd(){
+    const t = total();
+    if ($('#payRem')){ const s = st.pay.reduce((a, id) => a + (toC(st.payAmt[id]) > 0 ? toC(st.payAmt[id]) : 0), 0), d = (t > 0 ? t : 0) - s;
+      $('#payRem').textContent = d === 0 ? '✓ Sedí' : (d > 0 ? 'Chýba ' : 'Navyše ') + money2(Math.abs(d)); $('#payRem').className = 'rem grow ' + (d === 0 ? 'plus' : 'minus'); }
+    if ($('#exRem')){ const s = ids.reduce((a, id) => a + (toC(st.ex[id]) > 0 ? toC(st.ex[id]) : 0), 0), d = (t > 0 ? t : 0) - s;
+      $('#exRem').textContent = d === 0 ? '✓ Sedí' : (d > 0 ? 'Zostáva rozdeliť ' : 'Navyše ') + money2(Math.abs(d)); $('#exRem').className = 'rem grow ' + (d === 0 ? 'plus' : 'minus'); }
+    const d = draft(), per = $('#per');
+    if (!d.e){ const r = parts(d.x, ids), list = ids.filter(id => r.owe[id]).map(id => `${pname(ev, id)} ${money(r.owe[id], ev.cur)}`);
+      per.textContent = (st.mode === 'equal' && st.cur === ev.cur ? 'Na osobu ~' + money(Math.floor(r.B / st.eq.length), ev.cur) + ' · ' : '') + 'Spotreba: ' + list.join(' · ');
+    } else per.textContent = '';
+    $('#err').textContent = '';
+  }
+  $('#pay').querySelectorAll('[data-p]').forEach(c => c.onclick = () => { const id = c.dataset.p;
+    st.pay = st.pay.includes(id) ? (st.pay.length > 1 ? st.pay.filter(s => s !== id) : st.pay) : [...st.pay, id];
+    st.pay = ids.filter(i => st.pay.includes(i)); drawPay(); upd(); });
+  $('#sm').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.mode = b.dataset.m; drawSplit(); upd(); });
+  $('#xc').onchange = () => { st.cur = $('#xc').value; drawRate(); upd(); };
+  $('#xr').oninput = upd; $('#xa').oninput = upd;
+  drawRate(); drawPay(); drawSplit(); upd();
+  $('#cn').onclick = close;
+  if ($('#del')) $('#del').onclick = () => confirmSheet(`Zmazať „${esc(x.title)}“?`, 'Zmazať', () => { ev.expenses = ev.expenses.filter(e => e.id !== x.id); persist(ev); render(); });
+  $('#ok').onclick = () => {
+    const title = $('#xt').value.trim(); if (!title) return $('#err').textContent = 'Napíš, za čo sa platilo.';
+    const d = draft(); if (d.e) return $('#err').textContent = d.e;
+    if (d.x.cur !== ev.cur) ev.rates[d.x.cur] = d.x.rate;
+    if (isNew) ev.expenses.push({id:uid(), title, at:Date.now(), ...d.x}); else Object.assign(x, {title, ...d.x});
+    expSheet.last = st.pay[0]; expSheet.lastCur = st.cur; expSheet.lastEv = ev.id;
+    persist(ev); close(); render(); toast(isNew ? 'Pridané' : 'Uložené');
+  };
+  if (isNew) setTimeout(() => $('#xt').focus(), 50);
+}
+
+function menuSheet(ev){
+  open(`<h3>${esc(ev.name)}</h3><div style="display:grid;gap:10px">
+    ${ev.closed ? '<button class="btn ghost" id="reo">Znovu otvoriť (povoliť úpravy)</button>' :
+      '<button class="btn ghost" id="edt">Upraviť názov, účastníkov a menu</button><button class="btn" id="cls">Uzavrieť udalosť</button>'}
+    <button class="btn ghost" id="cp">Kopírovať súhrn</button>
+    <button class="btn danger" id="dl">Zmazať udalosť</button><button class="btn ghost" id="cn">Zavrieť</button></div>`);
+  $('#cn').onclick = close; $('#cp').onclick = () => { close(); copySummary(ev); };
+  if ($('#edt')) $('#edt').onclick = () => eventSheet(ev);
+  if ($('#cls')) $('#cls').onclick = () => confirmSheet('Uzavrieť udalosť? Výdavky sa už nebudú dať meniť (dá sa znovu otvoriť).', 'Uzavrieť', () => { ev.closed = true; ev.closedAt = Date.now(); persist(ev); view.tab = 'sum'; render(); });
+  if ($('#reo')) $('#reo').onclick = () => { ev.closed = false; persist(ev); close(); render(); toast('Udalosť je znovu otvorená'); };
+  $('#dl').onclick = () => confirmSheet(`Natrvalo zmazať „${esc(ev.name)}“ so všetkými výdavkami?`, 'Zmazať', async () => { await remove(ev); go({name:'home'}); });
+}
+function confirmSheet(msg, okText, fn){
+  open(`<h3>Potvrdiť</h3><p>${msg}</p><div class="btns"><button class="btn ghost" id="cn">Nie</button><button class="btn ${okText === 'Zmazať' ? 'danger' : ''}" id="ok">${okText}</button></div>`);
+  $('#cn').onclick = close; $('#ok').onclick = () => { close(); fn(); };
+}
+async function copyText(txt, title){
+  try { await navigator.clipboard.writeText(txt); toast('Skopírované'); }
+  catch(e){ open(`<h3>${esc(title)}</h3><p class="hint">Označ text a skopíruj ho.</p><textarea class="in" readonly>${esc(txt)}</textarea><div class="btns"><button class="btn" id="cn">Zavrieť</button></div>`); $('#cn').onclick = close; }
+}
+function copySummary(ev){
+  const b = balances(ev), tot = ev.expenses.reduce((s,x) => s + Math.round(x.total / (x.rate || 1)), 0), m = c => money(c, ev.cur);
+  const txt = [`${ev.name} – spolu ${m(tot)}`, '', 'Zostatky:', ...ev.people.map(p => `${p.name}: ${sgn(b[p.id].net, ev.cur)}`), '',
+    'Vyrovnanie:', ...(settle(b).map(t => `${pname(ev, t.from)} → ${pname(ev, t.to)}: ${m(t.v)}`)), '', 'Výdavky:',
+    ...ev.expenses.map(x => `• ${x.title} ${money(x.total, xcur(ev, x))} (${payText(ev, x).replace(/<[^>]+>/g, '')})`)].join('\n').replace(/[  ]/g, ' ');
+  copyText(txt, 'Súhrn');
+}
+function backupSheet(){
+  open(`<h3>Záloha dát</h3><p class="hint">Záloha je text so všetkými udalosťami. Ulož si ho napr. do poznámok alebo e-mailu. Obnovením sa udalosti s rovnakým ID prepíšu, ostatné zostanú.</p>
+    <div style="display:grid;gap:10px;margin-top:12px"><button class="btn" id="bk">Kopírovať zálohu</button>
+    <label class="f" for="rt">Obnoviť zo zálohy – vlož text</label><textarea class="in" id="rt" placeholder='[{"id":…}]'></textarea>
+    <button class="btn ghost" id="rs">Obnoviť</button><div class="err" id="err"></div><button class="btn ghost" id="cn">Zavrieť</button></div>`);
+  $('#cn').onclick = close;
+  $('#bk').onclick = () => copyText(JSON.stringify(events), 'Záloha');
+  $('#rs').onclick = () => { let arr; try { arr = JSON.parse($('#rt').value); } catch(e){ return $('#err').textContent = 'Text nie je platná záloha.'; }
+    if (!Array.isArray(arr) || arr.some(e => !e || typeof e.id !== 'string' || !Array.isArray(e.people) || !Array.isArray(e.expenses))) return $('#err').textContent = 'Text nie je platná záloha.';
+    arr.map(normEv).forEach(e => { const i = events.findIndex(o => o.id === e.id); if (i >= 0) events[i] = e; else events.push(e); persist(e); });
+    close(); render(); toast(`Obnovené: ${arr.length} udalostí`); };
+}
+
+// ---------- štart ----------
+events = lsLoad();
+try { const h = location.hash.slice(1); if (h.startsWith('u-')) view = {name:'event', id:h.slice(2), tab:'exp'}; } catch(e){}
+render();
+(async () => {
+  if (!window.claude || !window.claude.use) return;
+  try {
+    const [d, u] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!d || !u) return; me = await u.id(); if (!me) return; db = d;
+    const t = setTimeout(() => toast('Server neodpovedá – pracujem s dátami v zariadení'), 10000);
+    db.collection('data/users/' + me).onSnapshot(snap => {
+      if (!snap.metadata.fromCache) clearTimeout(t);
+      const remote = snap.docs.map(s => s.data()).filter(Boolean).map(o => normEv(JSON.parse(JSON.stringify(o))));
+      if (!remote.length && events.length && !snap.metadata.fromCache && store !== 'db'){ store = 'db'; events.forEach(persist); render(); return; }
+      if (remote.length || !snap.metadata.fromCache){ events = remote; store = 'db'; lsSave(); if (!$('#scrim').classList.contains('on')) render(); }
+    }, () => { clearTimeout(t); db = null; });
+  } catch(e){ db = null; }
+})();
+}
+</script>
+</body>
+</html>
